@@ -1,21 +1,19 @@
 :root {
   color-scheme: dark;
-  --dracula-bg: #282a36;
-  --dracula-panel: #343746;
-  --dracula-panel-soft: #30323f;
-  --dracula-line: #484a59;
-  --dracula-fg: #f8f8f2;
-  --dracula-muted: #b6b8c5;
-  --dracula-purple: #bd93f9;
-  --dracula-cyan: #8be9fd;
-  --dracula-green: #50fa7b;
-  --dracula-orange: #ffb86c;
-  --dracula-pink: #ff79c6;
-  --dracula-red: #ff5555;
-  --dracula-yellow: #f1fa8c;
-  --series-forge: #bd93f9;
-  --series-neoforge: #8be9fd;
-  --series-any: #ff79c6;
+  --gk-bg: #0f1115;
+  --gk-grad-1: #191e2d;
+  --gk-grad-2: #141928;
+  --gk-grad-3: #0f141e;
+  --gk-light-bg: rgba(255, 255, 255, 0.05);
+  --gk-light-border: rgba(255, 255, 255, 0.1);
+  --gk-light-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  --gk-primary: #0d6efd;
+  --gk-info: #0dcaf0;
+  --gk-success: #198754;
+  --gk-warning: #ffc107;
+  --series-forge: #0d6efd;
+  --series-neoforge: #0dcaf0;
+  --series-any: #91a7ff;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -31,14 +29,18 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  color: var(--dracula-fg);
-  background:
-    radial-gradient(ellipse at 12% 0%, rgba(189, 147, 249, 0.13), transparent 38rem),
-    radial-gradient(ellipse at 100% 34rem, rgba(139, 233, 253, 0.06), transparent 32rem),
-    var(--dracula-bg);
+  overflow-x: hidden;
+  color: #fff;
+  background-color: var(--gk-bg);
+  background-image:
+    radial-gradient(at 0% 0%, var(--gk-grad-1) 0%, transparent 50%),
+    radial-gradient(at 100% 100%, var(--gk-grad-2) 0%, transparent 50%),
+    radial-gradient(at 50% 50%, var(--gk-grad-3) 0%, transparent 50%);
 }
 
 main {
+  position: relative;
+  z-index: 1;
   width: min(100% - 32px, 1540px);
   margin: 0 auto;
   padding: 28px 0 56px;
@@ -47,97 +49,98 @@ main {
 .hero,
 .card,
 section {
-  border: 1px solid var(--dracula-line);
+  border: 1px solid var(--gk-light-border);
   border-radius: 16px;
-  background: var(--dracula-panel-soft);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  background: var(--gk-light-bg);
+  box-shadow: var(--gk-light-shadow);
 }
 
 .hero {
   position: relative;
   overflow: hidden;
   padding: 32px;
-  background: linear-gradient(120deg, #343143, #303541 78%);
+  background: linear-gradient(120deg, rgba(25, 30, 45, 0.94), rgba(20, 25, 40, 0.9));
 }
 
 .hero::after {
   position: absolute;
   inset: 0 0 auto;
-  height: 3px;
+  height: 2px;
   content: "";
-  background: linear-gradient(90deg, transparent, var(--dracula-purple), var(--dracula-pink), transparent);
+  background: linear-gradient(90deg, transparent, var(--gk-info), var(--gk-primary), transparent);
+  opacity: 0.8;
 }
 
 .hero h1 {
   margin: 0 0 10px;
-  color: var(--dracula-fg);
+  color: #fff;
   font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 700;
   letter-spacing: -0.035em;
 }
 
 .hero p {
   margin: 5px 0;
-  color: var(--dracula-muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin: 18px 0;
 }
 
 .card {
   min-height: 100px;
   padding: 18px;
-  background: var(--dracula-panel);
 }
 
 .card b {
   display: block;
   margin-bottom: 5px;
-  color: var(--dracula-purple);
+  color: #fff;
   font-size: 1.65rem;
   font-variant-numeric: tabular-nums;
 }
 
 .card span,
 .small {
-  color: var(--dracula-muted);
+  color: rgba(255, 255, 255, 0.58);
   font-size: 0.83rem;
 }
 
 section {
   margin: 16px 0;
-  padding: 22px;
+  padding: 24px;
   content-visibility: auto;
   contain-intrinsic-size: auto 480px;
 }
 
 h2 {
   margin-top: 0;
-  color: var(--dracula-purple);
+  color: #fff;
   font-size: 1.35rem;
+  font-weight: 600;
 }
 
 .notice,
 .warning {
   padding: 13px 15px;
-  border: 1px solid var(--dracula-line);
-  border-left: 3px solid var(--dracula-purple);
-  border-radius: 10px;
-  color: var(--dracula-fg);
-  background: rgba(189, 147, 249, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--gk-info);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .warning {
-  border-left-color: var(--dracula-orange);
-  background: rgba(255, 184, 108, 0.07);
+  border-left-color: var(--gk-warning);
 }
 
 #data-status {
   min-height: 1.5em;
-  color: var(--dracula-muted);
+  color: rgba(255, 255, 255, 0.55);
   font-size: 0.84rem;
 }
 
@@ -150,7 +153,7 @@ h2 {
 }
 
 .table-toolbar label {
-  color: var(--dracula-muted);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 0.85rem;
 }
 
@@ -159,10 +162,10 @@ h2 {
   min-height: 38px;
   max-width: 100%;
   padding: 7px 10px;
-  border: 1px solid var(--dracula-line);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
-  color: var(--dracula-fg);
-  background: var(--dracula-bg);
+  color: #fff;
+  background: rgba(15, 17, 21, 0.92);
   font: inherit;
 }
 
@@ -171,14 +174,14 @@ h2 {
 }
 
 .table-toolbar input::placeholder {
-  color: #888b9c;
+  color: rgba(255, 255, 255, 0.42);
 }
 
 .table-toolbar input:focus-visible,
 .table-toolbar select:focus-visible,
 .sort-button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--dracula-purple);
+  outline: 2px solid var(--gk-info);
   outline-offset: 2px;
 }
 
@@ -190,14 +193,14 @@ a:focus-visible {
 .chart-scroll {
   overflow: auto;
   overscroll-behavior-inline: contain;
-  scrollbar-color: var(--dracula-line) var(--dracula-bg);
+  scrollbar-color: rgba(255, 255, 255, 0.22) var(--gk-bg);
 }
 
 table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0 3px;
-  color: var(--dracula-fg);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 0.82rem;
 }
 
@@ -208,7 +211,7 @@ table {
 th,
 td {
   padding: 9px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   text-align: left;
   vertical-align: top;
 }
@@ -217,9 +220,9 @@ th {
   position: sticky;
   top: 0;
   z-index: 1;
-  color: var(--dracula-fg);
+  color: #fff;
   white-space: nowrap;
-  background: #3a3b4b;
+  background: rgba(25, 30, 45, 0.96);
 }
 
 .sort-button {
@@ -235,7 +238,7 @@ th {
 
 .sort-button::after {
   padding-left: 5px;
-  color: var(--dracula-purple);
+  color: var(--gk-info);
   content: "↕";
   opacity: 0.65;
 }
@@ -255,16 +258,16 @@ tbody tr td {
 }
 
 tbody tr:hover td {
-  background: rgba(189, 147, 249, 0.09);
+  background: rgba(13, 110, 253, 0.13);
 }
 
 .yes {
-  color: var(--dracula-green);
+  color: #5fe0a0;
   font-weight: 650;
 }
 
 .no {
-  color: var(--dracula-orange);
+  color: var(--gk-warning);
 }
 
 .small {
@@ -274,20 +277,20 @@ tbody tr:hover td {
 }
 
 code {
-  color: var(--dracula-cyan);
+  color: #b7c8f5;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.78rem;
   overflow-wrap: anywhere;
 }
 
 a {
-  color: var(--dracula-cyan);
-  text-decoration-color: rgba(139, 233, 253, 0.45);
+  color: #64d9f3;
+  text-decoration-color: rgba(100, 217, 243, 0.4);
   text-underline-offset: 2px;
 }
 
 a:hover {
-  color: var(--dracula-purple);
+  color: #a1edff;
 }
 
 figure {
@@ -296,7 +299,7 @@ figure {
 
 figcaption {
   margin-bottom: 10px;
-  color: var(--dracula-fg);
+  color: #fff;
   font-weight: 650;
 }
 
@@ -305,7 +308,7 @@ figcaption {
   gap: 16px;
   flex-wrap: wrap;
   margin: 8px 0;
-  color: var(--dracula-muted);
+  color: rgba(255, 255, 255, 0.65);
   font-size: 0.82rem;
 }
 
@@ -331,18 +334,21 @@ figcaption {
 }
 
 .chart-svg text {
-  fill: var(--dracula-muted);
+  fill: rgba(255, 255, 255, 0.65);
   font-family: inherit;
   font-size: 12px;
 }
 
+.chart-svg .chart-version,
+.chart-svg .chart-value {
+  fill: #fff;
+}
+
 .chart-svg .chart-version {
-  fill: var(--dracula-fg);
   font-weight: 650;
 }
 
 .chart-svg .chart-value {
-  fill: var(--dracula-fg);
   font-size: 11px;
 }
 

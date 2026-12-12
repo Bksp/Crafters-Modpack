@@ -82,10 +82,11 @@ function renderModRow(mod, versions) {
     mod.name,
     mod.installed,
     sources.map((source) => source.provider).join(" "),
+    sources.length ? "rastreado" : "no rastreado",
     mod.notes,
   ].join(" ").toLocaleLowerCase();
   row.dataset.compatibleVersions = `|${compatibleVersions.join("|")}|`;
-  row.dataset.sourceLocated = sources.length ? "yes" : "no";
+  row.dataset.trackingStatus = sources.length ? "tracked" : "untracked";
 
   const nameCell = setSortValue(cell("td", "", mod.notes ? "" : ""), mod.name);
   nameCell.append(document.createTextNode(mod.name));
@@ -100,7 +101,7 @@ function renderModRow(mod, versions) {
     sourceLine.append(link);
   }
   if (!sources.length) {
-    sourceLine.append(cell("span", "Fuente no localizada", "no"));
+    sourceLine.append(cell("span", "No rastreado", "no"));
   }
   nameCell.append(sourceLine);
   if (mod.notes) nameCell.append(cell("div", mod.notes, "small"));
@@ -171,7 +172,7 @@ function updateModFilters(table, versions, recommendedMinecraft) {
       const matchesAvailability = selectedAvailability === "all" ||
         (selectedAvailability === "compatible" ? hasFile : !hasFile);
       const matchesSource = selectedSource === "all" ||
-        (selectedSource === "located" ? row.dataset.sourceLocated === "yes" : row.dataset.sourceLocated === "no");
+        row.dataset.trackingStatus === selectedSource;
       const matchesSearch = !query || row.dataset.search.includes(query);
       row.hidden = !(matchesAvailability && matchesSource && matchesSearch);
       if (!row.hidden) visible += 1;
@@ -188,6 +189,7 @@ function updateModFilters(table, versions, recommendedMinecraft) {
 function renderModsBatched(mods, versions, recommendedMinecraft) {
   const table = document.querySelector("#mods-table");
   const count = document.querySelector("#mod-count");
+  modsBody.replaceChildren();
   const applyFilters = updateModFilters(table, versions, recommendedMinecraft);
   const chunkSize = 28;
   let index = 0;
