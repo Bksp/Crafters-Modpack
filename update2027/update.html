@@ -4,11 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Informe de actualización — Crafters Modpack</title>
-<style>
-:root{--ink:#172033;--muted:#64748b;--panel:#f8fafc;--line:#dbe3ef;--accent:#2563eb;--good:#15803d;--warn:#b45309}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:#eef3f8}main{max-width:1180px;margin:auto;padding:32px}.hero{background:linear-gradient(135deg,#172033,#1e3a8a);color:white;border-radius:16px;padding:28px}.hero h1{margin:0 0 8px}.hero p{margin:5px 0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.card b{display:block;font-size:24px}.card span{color:var(--muted)}section{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;margin:16px 0}.notice{border-left:5px solid var(--accent);background:#eff6ff;padding:12px 14px}.warning{border-left:5px solid var(--warn);background:#fffbeb;padding:12px 14px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px 7px;text-align:left;vertical-align:top}th{background:var(--panel);position:sticky;top:0}tr:hover td{background:#f8fbff}.yes{color:var(--good);font-weight:700}.no{color:var(--warn)}.small{font-size:12px;color:var(--muted)}code{font-size:12px}.nowrap{white-space:nowrap}@media(max-width:800px){.cards{grid-template-columns:1fr 1fr}main{padding:12px}.hero{padding:18px}table{font-size:11px}}
-</style>
 <link rel="stylesheet" href="./report-theme.css">
+<script src="./report-view.js" defer></script>
 </head>
 <body>
 <main>
@@ -47,7 +44,12 @@
 </section>
 <section>
 <h2>Cobertura por versión</h2>
-<table>
+<div class="table-toolbar">
+<label for="coverage-filter">Filtrar versión</label>
+<input id="coverage-filter" type="search" placeholder="Ej. 1.21.1" autocomplete="off">
+<span id="coverage-count" class="small" aria-live="polite"></span>
+</div>
+<table id="coverage-table" data-sortable>
 <thead>
 <tr>
 <th>Minecraft</th>
@@ -63,6 +65,18 @@
 </tbody>
 </table>
 <p class="small">Cobertura sobre 229 mods únicos. Cuenta un archivo del catálogo con la versión exacta de Minecraft y loader Forge/NeoForge; “Con release” cuenta proyectos que tienen al menos un archivo estable. No representa una prueba conjunta del modpack.</p>
+</section>
+<section class="charts-section" aria-labelledby="charts-title">
+<h2 id="charts-title">Gráficas de cobertura</h2>
+<p class="small">Comparación de mods con archivo localizado por versión de Minecraft y loader.</p>
+<figure data-lazy-chart>
+<figcaption>Cobertura por loader</figcaption>
+<div id="compat-chart" class="chart-scroll" aria-label="Gráfica de cobertura por loader"></div>
+</figure>
+<figure data-lazy-chart>
+<figcaption>Archivos con release estable</figcaption>
+<div id="stable-chart" class="chart-scroll" aria-label="Gráfica de releases estables por loader"></div>
+</figure>
 </section>
 <section>
 <h2>Plan de migración recomendado</h2>
@@ -83,8 +97,23 @@
 <h2>Matriz detallada por mod</h2>
 <div class="warning">
 <b>Lectura:</b> cada fila enlaza el proyecto identificado. “Sin archivo Forge/NeoForge” significa que encontré el proyecto, pero no un archivo para esa versión; “Fuente no localizada” indica que no pude identificar un proyecto público. Los archivos beta/alpha aparecen con su canal.</div>
-<div style="overflow:auto">
-<table>
+<div class="table-toolbar table-toolbar-wrap">
+<label for="mod-filter">Buscar mod</label>
+<input id="mod-filter" type="search" placeholder="Nombre, archivo o fuente" autocomplete="off">
+<label for="mod-version-filter">Versión de Minecraft</label>
+<select id="mod-version-filter">
+<option value="">Todas</option>
+</select>
+<label for="mod-compat-filter">Disponibilidad</label>
+<select id="mod-compat-filter">
+<option value="all">Todos</option>
+<option value="compatible">Con archivo</option>
+<option value="missing">Sin archivo</option>
+</select>
+<span id="mod-count" class="small" aria-live="polite">La matriz se cargará al acercarte a esta sección.</span>
+</div>
+<div class="matrix-scroll">
+<table id="mods-table" class="matrix-table" data-sortable>
 <thead>
 <tr>
 <th>Mod / fuente</th>
@@ -114,7 +143,12 @@
 <section>
 <h2>Archivos JAR adicionales del índice</h2>
 <p>Estos 2 JAR adicionales no tienen un manifiesto Packwiz; también están incluidos en la matriz de compatibilidad.</p>
-<table>
+<div class="table-toolbar">
+<label for="jar-filter">Buscar archivo</label>
+<input id="jar-filter" type="search" placeholder="Nombre del JAR" autocomplete="off">
+<span id="jar-count" class="small" aria-live="polite"></span>
+</div>
+<table id="jars-table" data-sortable>
 <thead>
 <tr>
 <th>Archivo</th>
@@ -137,6 +171,5 @@
 </ul>
 </section>
 </main>
-<script src="./report-view.js"></script>
 </body>
 </html>
