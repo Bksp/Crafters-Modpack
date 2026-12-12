@@ -9,7 +9,7 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 # --- 3. BINARIOS ---
-!Launcher/SKlauncher.jar
+Launcher/SKlauncher.jar
 !packwiz.exe
 !shaderpacks/*.zip
 !.minecraft/config_overrides.zip

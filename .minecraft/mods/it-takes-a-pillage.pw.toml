@@ -1,13 +1,13 @@
 name = "It Takes a Pillage"
-filename = "takesapillage-1.0.3-1.20.1.jar"
+filename = "takesapillage-1.1.0-1.20.1-forge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "058d29fcadbd5fa1fb6d92e50788329398f9467d"
+hash = "b2ea2b30d21ce869f4896f5e5f1881e0ce9b7139"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 4981343
+file-id = 10238575
 project-id = 635843

@@ -1,13 +1,13 @@
 name = "ParCool! ~ Minecraft Parkour ~"
-filename = "ParCool-1.20.1-3.4.3.2.jar"
+filename = "ParCool-1.20.1-4.0.2.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "20c4c957fca542998cf041f488be9d5c67f28220"
+hash = "41c6c1942042076368661fdae8aa6a64641563f5"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 7518785
+file-id = 9415747
 project-id = 482378

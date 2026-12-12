@@ -1,13 +1,13 @@
 name = "Gliders"
-filename = "gliders-forge-1.1.7.jar"
+filename = "gliders-forge-1.2.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "b04dd3c921dedea97c5fe2de3dc07096d71defdc"
+hash = "4698bea8e7a3edb4a2556a3dafdda8ccb935e917"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 6517195
+file-id = 7349611
 project-id = 828331

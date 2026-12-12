@@ -9,14 +9,14 @@
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 MODPACK_NAME=".minecraft-1.20.1-crafters"
 TARGET_DIR="$HOME/$MODPACK_NAME"
+CRAFTERS_PACK_BRANCH="${CRAFTERS_PACK_BRANCH:-2027}"
 
 # URLs
 RANDOM_VAL=$RANDOM
-PACK_URL="https://raw.githubusercontent.com/Bksp/Crafters-Modpack/main/.minecraft/pack.toml?v=$RANDOM_VAL"
+PACK_URL="https://raw.githubusercontent.com/Bksp/Crafters-Modpack/$CRAFTERS_PACK_BRANCH/.minecraft/pack.toml?v=$RANDOM_VAL"
 URL_PACKWIZ="https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar"
-URL_SKLAUNCHER="https://raw.githubusercontent.com/Bksp/Crafters-Modpack/main/Launcher/SKlauncher.jar"
-URL_CONFIG_OVERRIDES="https://raw.githubusercontent.com/Bksp/Crafters-Modpack/main/.minecraft/config_overrides.zip?v=$RANDOM_VAL"
-URL_OPTIONS="https://raw.githubusercontent.com/Bksp/Crafters-Modpack/main/.minecraft/options.txt"
+URL_CONFIG_OVERRIDES="https://raw.githubusercontent.com/Bksp/Crafters-Modpack/$CRAFTERS_PACK_BRANCH/.minecraft/config_overrides.zip?v=$RANDOM_VAL"
+URL_OPTIONS="https://raw.githubusercontent.com/Bksp/Crafters-Modpack/$CRAFTERS_PACK_BRANCH/.minecraft/options.txt"
 
 # Nombres de archivo
 BOOTSTRAP_FILE="packwiz-installer-bootstrap.jar"
@@ -37,18 +37,18 @@ mkdir -p "$TARGET_DIR"
 # ---------------------------------------------------------
 # 1. OBTENER SKLAUNCHER
 # ---------------------------------------------------------
-if [ -f "$SCRIPT_DIR/$LAUNCHER_FILE" ]; then
+if [ -n "${SKLAUNCHER_JAR:-}" ] && [ -f "$SKLAUNCHER_JAR" ]; then
+    echo -e "${YELLOW}[INFO] Copiando el JAR oficial de SKLauncher indicado...${NC}"
+    cp "$SKLAUNCHER_JAR" "$LAUNCHER_EXE"
+elif [ -f "$SCRIPT_DIR/$LAUNCHER_FILE" ]; then
     echo -e "${YELLOW}[INFO] Copiando SKLauncher local a Directorio Destino...${NC}"
     cp "$SCRIPT_DIR/$LAUNCHER_FILE" "$LAUNCHER_EXE"
 fi
 
 if [ ! -f "$LAUNCHER_EXE" ]; then
-    echo -e "${YELLOW}[AVISO] Descargando SKLauncher...${NC}"
-    curl -L -o "$LAUNCHER_EXE" "$URL_SKLAUNCHER"
-fi
-
-if [ ! -f "$LAUNCHER_EXE" ]; then
-    echo -e "${RED}[ERROR CRITICO] No se pudo descargar SKLauncher.${NC}"
+    echo -e "${RED}[ERROR] Descarga el JAR portable desde https://skmedix.pl/downloads.${NC}"
+    echo "        Luego colocalo junto a este script como SKlauncher.jar"
+    echo "        o ejecuta SKLAUNCHER_JAR=/ruta/SKlauncher.jar ./install.sh"
     exit 1
 fi
 
@@ -65,11 +65,9 @@ fi
 echo ""
 echo -e "${GREEN}[3/5] Actualizando Mods...${NC}"
 cd "$TARGET_DIR" || exit
-java -jar "$BOOTSTRAP_FILE" -g -s client "$PACK_URL"
-
-if [ $? -ne 0 ]; then
-    echo -e "${RED}[ERROR] Fallo la actualizacion. Iniciando de todas formas...${NC}"
-    sleep 1
+if ! java -jar "$BOOTSTRAP_FILE" -g -s client "$PACK_URL"; then
+    echo -e "${RED}[ERROR] Fallo la actualizacion del modpack. Se cancela el inicio.${NC}"
+    exit 1
 fi
 
 # ---------------------------------------------------------
@@ -78,22 +76,26 @@ fi
 echo ""
 echo -e "${YELLOW}[INFO] Descargando y aplicando configuraciones globales (Overrides)...${NC}"
 
-curl -L -o "config_overrides.zip" "$URL_CONFIG_OVERRIDES"
+if ! curl -fL -o "config_overrides.zip" "$URL_CONFIG_OVERRIDES"; then
+    echo -e "${RED}[ERROR] No se pudo descargar config_overrides.zip.${NC}"
+    exit 1
+fi
 
 # Verificar tamaño mayor a 1000 bytes aprox
 FILESIZE=$(stat -c%s "config_overrides.zip" 2>/dev/null || stat -f%z "config_overrides.zip" 2>/dev/null)
 if [ -n "$FILESIZE" ] && [ "$FILESIZE" -lt 1000 ]; then
    echo -e "${RED}[ERROR] El archivo descargado parece corrupto o vacio.${NC}"
    rm "config_overrides.zip"
+   exit 1
 fi
 
 if [ -f "config_overrides.zip" ]; then
-    echo "     - Limpiando configuraciones antiguas..."
-    rm -rf "$TARGET_DIR/config"
-    
-    echo "     - Extrayendo configuraciones nuevas..."
-    unzip -o "config_overrides.zip" -d "$TARGET_DIR" > /dev/null
-    
+    echo "     - Instalando solo configuraciones nuevas; se preservan archivos existentes..."
+    if ! unzip -n -q "config_overrides.zip" -d "$TARGET_DIR"; then
+        echo -e "${RED}[ERROR] No se pudieron extraer las configuraciones.${NC}"
+        exit 1
+    fi
+
     rm "config_overrides.zip"
 else
     echo -e "${RED}[ALERTA] No se pudo descargar config_overrides.zip${NC}"

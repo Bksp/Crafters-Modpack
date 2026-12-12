@@ -1,13 +1,13 @@
 name = "Backpacked"
-filename = "backpacked-forge-1.20.1-2.2.8.jar"
+filename = "backpacked-forge-1.20.1-3.0.9.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "497a0a040e8db1ee680cdae59b08f4c0c665883d"
+hash = "8f5e3d11e3d93e0a25c6ecf32a6f7e0f6cf96591"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 7300432
+file-id = 7866682
 project-id = 352835
