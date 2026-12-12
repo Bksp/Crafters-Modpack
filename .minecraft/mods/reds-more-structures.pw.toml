@@ -1,13 +1,13 @@
 name = "Red’s More Structures [Fabric & Forge]"
-filename = "reds-more-structures-1.0.8-common.jar"
+filename = "redsmorestructures-1.1.3-fo-1.20.1.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "9b203c4a11c326781cfd4d2f5293dd3b9cd17377"
+hash = "4351104310b918ace95e2893419ef90bb5bc36c3"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 4717871
+file-id = 9708682
 project-id = 656079

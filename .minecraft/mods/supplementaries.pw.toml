@@ -1,13 +1,13 @@
 name = "Supplementaries"
-filename = "supplementaries-1.20-3.1.41.jar"
+filename = "supplementaries-1.20-3.1.45-forge.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "9ab9dd5ffed81cbb547facf2849920af99bf96c3"
+hash = "cca362c149570e3926aac82be199d66aaf94928a"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 7113231
+file-id = 9635391
 project-id = 412082

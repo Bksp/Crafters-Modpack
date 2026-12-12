@@ -1,13 +1,13 @@
 name = "Tidal Towns"
-filename = "tidal-towns-1.3.4.jar"
+filename = "tidal-towns-2.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "a0a8db8df7a471e75b53e3fa8cafc7ca767f5506"
+hash = "f48816fb1b0759350b60e96cd595512fe2b24baf"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5944710
+file-id = 8926736
 project-id = 891880

@@ -1,13 +1,13 @@
 name = "ParCool+ / Compatibility Addon"
-filename = "ParCool-CompatibilityAddon-1.20.1-3.4.1.5-1.1.jar"
+filename = "ParCool-CompatibilityAddon-1.20.1-4.0.1.3-1.0.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "ffc2659eb47725384e501ecc598d9fbe9dffc77d"
+hash = "14b38a58e794471f9e6120f03f94995bd7cef95b"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 6965038
+file-id = 9188786
 project-id = 1132901

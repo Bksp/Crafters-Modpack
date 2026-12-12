@@ -1,13 +1,13 @@
 name = "Controllable"
-filename = "controllable-forge-1.20.1-0.21.7.jar"
+filename = "controllable-forge-1.20.1-0.21.9.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "45bf6729d334de98a86e717e81475365607b4a6b"
+hash = "f7f78f4f4e6da46080eb1b69f27c4f525876244b"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 6171424
+file-id = 7943200
 project-id = 317269

@@ -1,13 +1,13 @@
 name = "Snowy Spirit"
-filename = "snowyspirit-1.20-3.0.10.jar"
+filename = "snowyspirit-1.20-3.0.12.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "3970c8937887295c3d6811770fa214adf8cf500a"
+hash = "98c5d03a00ba29d77b0c04657d90bd1738cb990d"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5928029
+file-id = 9649636
 project-id = 566142

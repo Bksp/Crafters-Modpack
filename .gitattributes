@@ -1,4 +1,4 @@
-# Forzar modo binario para evitar corrupcion de hashes
+# Archivos binarios: no normalizar saltos de linea ni generar diffs de texto
 *.jar binary
 *.zip binary
 *.ogg binary
@@ -11,5 +11,5 @@
 *.json binary
 *.txt binary
 
-# Archivos de texto de packwiz
-*.toml text eol=lf
+# Manifiestos Packwiz: conservar LF y mostrar diffs revisables
+*.toml text eol=lf diff
