@@ -85,6 +85,7 @@ function renderModRow(mod, versions) {
     mod.notes,
   ].join(" ").toLocaleLowerCase();
   row.dataset.compatibleVersions = `|${compatibleVersions.join("|")}|`;
+  row.dataset.sourceLocated = sources.length ? "yes" : "no";
 
   const nameCell = setSortValue(cell("td", "", mod.notes ? "" : ""), mod.name);
   nameCell.append(document.createTextNode(mod.name));
@@ -140,10 +141,11 @@ function renderModRow(mod, versions) {
   return row;
 }
 
-function updateModFilters(table, versions) {
+function updateModFilters(table, versions, recommendedMinecraft) {
   const search = document.querySelector("#mod-filter");
   const versionSelect = document.querySelector("#mod-version-filter");
   const availability = document.querySelector("#mod-compat-filter");
+  const sourceFilter = document.querySelector("#mod-source-filter");
   const count = document.querySelector("#mod-count");
   versionSelect.replaceChildren(cell("option", "Todas"));
   versionSelect.options[0].value = "";
@@ -152,11 +154,15 @@ function updateModFilters(table, versions) {
     option.value = version.minecraft;
     versionSelect.append(option);
   }
+  versionSelect.value = versions.some((version) => version.minecraft === recommendedMinecraft)
+    ? recommendedMinecraft
+    : "";
 
   const apply = () => {
     const query = search.value.trim().toLocaleLowerCase();
     const selectedVersion = versionSelect.value;
     const selectedAvailability = availability.value;
+    const selectedSource = sourceFilter.value;
     let visible = 0;
     for (const row of table.tBodies[0].rows) {
       const hasFile = selectedVersion
@@ -164,8 +170,10 @@ function updateModFilters(table, versions) {
         : row.dataset.compatibleVersions !== "||";
       const matchesAvailability = selectedAvailability === "all" ||
         (selectedAvailability === "compatible" ? hasFile : !hasFile);
+      const matchesSource = selectedSource === "all" ||
+        (selectedSource === "located" ? row.dataset.sourceLocated === "yes" : row.dataset.sourceLocated === "no");
       const matchesSearch = !query || row.dataset.search.includes(query);
-      row.hidden = !(matchesAvailability && matchesSearch);
+      row.hidden = !(matchesAvailability && matchesSource && matchesSearch);
       if (!row.hidden) visible += 1;
     }
     count.textContent = `${visible} de ${table.tBodies[0].rows.length} mods`;
@@ -173,13 +181,14 @@ function updateModFilters(table, versions) {
   search.addEventListener("input", apply);
   versionSelect.addEventListener("change", apply);
   availability.addEventListener("change", apply);
+  sourceFilter.addEventListener("change", apply);
   return apply;
 }
 
-function renderModsBatched(mods, versions) {
+function renderModsBatched(mods, versions, recommendedMinecraft) {
   const table = document.querySelector("#mods-table");
   const count = document.querySelector("#mod-count");
-  const applyFilters = updateModFilters(table, versions);
+  const applyFilters = updateModFilters(table, versions, recommendedMinecraft);
   const chunkSize = 28;
   let index = 0;
 
@@ -361,7 +370,7 @@ async function loadReport() {
       ], "Mods con archivos Forge y NeoForge estables, por versión de Minecraft");
     });
     observeNearViewport(document.querySelector("#mods-table"), () => {
-      renderModsBatched(data.mods, data.versions);
+      renderModsBatched(data.mods, data.versions, recommendation.minecraft);
     });
     observeNearViewport(document.querySelector("#jars-table"), () => renderJars(data.additionalJars));
 
