@@ -20,28 +20,30 @@
 </header>
 <div class="cards">
 <div class="card">
-<b>1.21.1</b>
-<span>Objetivo recomendado</span>
+<b id="recommended-version">1.21.1</b>
+<span id="recommended-loader">NeoForge recomendado</span>
 </div>
 <div class="card">
-<b>131 / 227</b>
-<span>Manifiestos con alguna versión Forge/NeoForge encontrada</span>
+<b id="compatible-count">194 / 229</b>
+<span>Mods con archivo Forge o NeoForge</span>
 </div>
 <div class="card">
-<b>57.7%</b>
-<span>Cobertura preliminar por Modrinth</span>
+<b id="compatible-percent">84.7%</b>
+<span>Cobertura de la lista completa</span>
 </div>
 <div class="card">
-<b>96</b>
-<span>Manifiestos sin coincidencia verificable en esta consulta</span>
+<b id="unresolved-count">1</b>
+<span>Mod sin fuente pública localizada</span>
 </div>
 </div>
 <p id="data-status" role="status" aria-live="polite">Cargando las tablas del informe...</p>
 <section>
 <h2>Conclusión</h2>
 <div class="notice">
-<b>Actualización conservadora recomendada: Minecraft 1.21.1.</b> Dentro de las versiones comparadas, 1.21.1 conserva la mayor cobertura amplia después del salto desde 1.20.1: 131 de 227 manifiestos tienen al menos una versión Forge o NeoForge localizada en Modrinth. Es superior a 1.21.11 y 26.4 en cobertura absoluta dentro de esta muestra.</div>
-<p>La versión 1.20.1 no es el objetivo de actualización: ya es la plataforma actual. El siguiente escalón práctico es 1.21.1, no 26.4. Saltar directamente a una versión moderna puede impedir cargar la gran mayoría de estos mods.</p>
+<b id="recommendation-title">Máxima cobertura verificada: Minecraft 1.21.1 + NeoForge.</b>
+<span id="recommendation-detail">194 de 229 mods tienen archivo publicado para Forge o NeoForge; NeoForge llega a 169, incluidos 154 con canal release estable.</span>
+</div>
+<p>Se revisaron de nuevo los proyectos por sus IDs de CurseForge y las fuentes de los JAR directos. Esto reemplaza la búsqueda previa, que dejó fuera muchos proyectos. La lista incluye 227 manifiestos y 2 JAR adicionales sin manifiesto.</p>
 </section>
 <section>
 <h2>Cobertura por versión</h2>
@@ -49,21 +51,23 @@
 <thead>
 <tr>
 <th>Minecraft</th>
-<th>Coincidencias</th>
-<th>Porcentaje</th>
+<th>Forge</th>
+<th>NeoForge</th>
+<th>Cualquiera</th>
+<th>Con release</th>
+<th>Cobertura</th>
 </tr>
 </thead>
 <tbody id="coverage-body">
-<tr><td colspan="3">Cargando datos…</td></tr>
+<tr><td colspan="6">Cargando datos…</td></tr>
 </tbody>
 </table>
-<p class="small">Cobertura calculada sobre 227 manifiestos .pw.toml. Solo cuenta una coincidencia si el resultado Modrinth coincide con una versión y con el loader Forge o NeoForge. No representa una migración conjunta probada ni compatibilidad entre mods.</p>
+<p class="small">Cobertura sobre 229 mods únicos. Cuenta un archivo del catálogo con la versión exacta de Minecraft y loader Forge/NeoForge; “Con release” cuenta proyectos que tienen al menos un archivo estable. No representa una prueba conjunta del modpack.</p>
 </section>
 <section>
 <h2>Plan de migración recomendado</h2>
 <ol>
-<li>
-<b>Primero migrar el pack a 1.21.1 + NeoForge</b>, a menos que un mod crítico de la tabla sea exclusivo de Forge y tenga una versión estable adecuada.</li>
+<li><b>Probar Minecraft 1.21.1 con NeoForge 21.1.268:</b> 169 mods tienen archivo NeoForge localizado; 154 tienen al menos un release estable. Forge 52.1.21 es alternativa para 70 mods (61 con release estable).</li>
 <li>
 <b>Crear una copia completa</b> del directorio de mundo y probar primero en una instancia vacía o de copia.</li>
 <li>
@@ -71,14 +75,14 @@
 <li>
 <b>Actualizar configs y IDs</b>; no reutilizar automáticamente archivos de 1.20.1.</li>
 <li>
-<b>Eliminar o sustituir los 96 manifiestos no encontrados</b> antes de considerar el pack estable.</li>
+<b>Resolver los 35 mods sin archivo publicado para 1.21.1</b> antes de considerar estable la migración; la matriz diferencia fuente localizada de versión compatible.</li>
 <li>No continuar a 26.4 sin ejecutar al menos una compilación completa 1.21.1 y una 1.21.11/26.1 como escalón intermedio con pruebas de carga y guardado.</li>
 </ol>
 </section>
 <section>
 <h2>Matriz detallada por mod</h2>
 <div class="warning">
-<b>Advertencia:</b> “No verificada” significa que el nombre no produjo una coincidencia Forge/NeoForge verificable en la consulta de Modrinth; no garantiza que el mod no exista para esa versión. Los enlaces de archivo son a la descarga encontrada en Modrinth.</div>
+<b>Lectura:</b> cada fila enlaza el proyecto identificado. “Sin archivo Forge/NeoForge” significa que encontré el proyecto, pero no un archivo para esa versión; “Fuente no localizada” indica que no pude identificar un proyecto público. Los archivos beta/alpha aparecen con su canal.</div>
 <div style="overflow:auto">
 <table>
 <thead>
@@ -109,7 +113,7 @@
 </section>
 <section>
 <h2>Archivos JAR adicionales del índice</h2>
-<p>El índice Packwiz contiene 37 archivos JAR que deben revisarse además de los manifiestos. Algunos tienen nombres directos y no aparecen como manifiestos individuales.</p>
+<p>Estos 2 JAR adicionales no tienen un manifiesto Packwiz; también están incluidos en la matriz de compatibilidad.</p>
 <table>
 <thead>
 <tr>
@@ -124,12 +128,12 @@
 <section>
 <h2>Limitaciones y fuentes</h2>
 <ul>
-<li>La coincidencia se obtuvo con búsqueda por título/slugs en <a href="https://api.modrinth.com" target="_blank">Modrinth API</a>.</li>
+<li>Se usaron los IDs de proyecto y archivos del catálogo público de CurseForge, además de versiones de <a href="https://api.modrinth.com" target="_blank">Modrinth</a> y repositorios oficiales cuando el JAR era una descarga directa. Los enlaces de cada fila apuntan a la fuente del proyecto/archivo.</li>
 <li>Solo se aceptaron versiones con 1.20.1, 1.21.1, 1.21.4–1.21.11 o 26.1–26.4 y loaders <code>forge</code>/<code>neoforge</code>.</li>
 <li>No se hizo una descarga masiva ni instalación en una instancia real.</li>
 <li>No se verificó con ejecución conjunta: dependencias, namespaces, migraciones de mundo, shaders, configs, conflicto de registros y cambios de Java quedan fuera.</li>
-<li>Una coincidencia no significa que un mod esté disponible, estable o actualizado desde su versión instalada.</li>
-<li>Debe contrastarse CurseForge y repositorios oficiales para los 96 casos no encontrados antes de decidir dependencias y sustituciones.</li>
+<li>“Release” es el canal estable publicado por la fuente; beta/alpha está etiquetado. Una versión para 1.21.1 no garantiza que el modpack completo cargue sin reemplazos.</li>
+<li>Solo Capybara Mod quedó sin página upstream identificable. Iron Bows tiene una rama de desarrollo configurada para 1.21.1, pero no una release descargable verificada.</li>
 </ul>
 </section>
 </main>
