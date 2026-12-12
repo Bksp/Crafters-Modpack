@@ -1,20 +1,22 @@
 :root {
   color-scheme: dark;
-  --gk-bg: #0f1115;
-  --gk-grad-1: #191e2d;
-  --gk-grad-2: #141928;
-  --gk-grad-3: #0f141e;
+  --gk-bg: #10150e;
+  --gk-grad-1: #1b2b18;
+  --gk-grad-2: #21190f;
+  --gk-grad-3: #0f1410;
   --gk-light-bg: rgba(255, 255, 255, 0.05);
-  --gk-light-border: rgba(255, 255, 255, 0.1);
+  --gk-light-border: rgba(165, 211, 124, 0.18);
   --gk-light-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   --gk-blur: 10px;
-  --gk-primary: #0d6efd;
-  --gk-info: #0dcaf0;
-  --gk-success: #198754;
-  --gk-warning: #ffc107;
-  --series-forge: #0d6efd;
-  --series-neoforge: #0dcaf0;
-  --series-any: #91a7ff;
+  --gk-primary: #63c743;
+  --gk-info: #42d7c4;
+  --gk-success: #55b83b;
+  --gk-warning: #e5ad3c;
+  --mc-dirt: #805637;
+  --mc-stone: #747b83;
+  --series-forge: #55b83b;
+  --series-neoforge: #38b6aa;
+  --series-any: #5b9fe2;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -35,9 +37,12 @@ body {
   color: #fff;
   background-color: var(--gk-bg);
   background-image:
+    linear-gradient(rgba(185, 225, 148, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(185, 225, 148, 0.025) 1px, transparent 1px),
     radial-gradient(at 0% 0%, var(--gk-grad-1) 0%, transparent 50%),
     radial-gradient(at 100% 100%, var(--gk-grad-2) 0%, transparent 50%),
     radial-gradient(at 50% 50%, var(--gk-grad-3) 0%, transparent 50%);
+  background-size: 32px 32px, 32px 32px, auto, auto, auto;
 }
 
 main {
@@ -58,9 +63,9 @@ main {
   gap: 16px;
   margin-bottom: 20px;
   padding: 10px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  background: rgba(15, 17, 21, 0.92);
+  border: 1px solid var(--gk-light-border);
+  border-radius: 10px;
+  background: rgba(16, 21, 14, 0.92);
   box-shadow: var(--gk-light-shadow);
   -webkit-backdrop-filter: blur(var(--gk-blur));
   backdrop-filter: blur(var(--gk-blur));
@@ -91,10 +96,10 @@ main {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid rgba(13, 110, 253, 0.45);
-  border-radius: 12px;
+  border: 1px solid rgba(99, 199, 67, 0.48);
+  border-radius: 6px;
   color: #fff;
-  background: rgba(13, 110, 253, 0.22);
+  background: rgba(99, 199, 67, 0.16);
   font-size: 0.8rem;
   font-weight: 750;
 }
@@ -111,7 +116,7 @@ main {
 .glass-panel,
 section {
   border: 1px solid var(--gk-light-border);
-  border-radius: 16px;
+  border-radius: 10px;
   background: var(--gk-light-bg);
   box-shadow: var(--gk-light-shadow);
 }
@@ -123,15 +128,23 @@ section {
 }
 
 .glass-card:hover {
-  border-color: rgba(13, 202, 240, 0.35);
-  box-shadow: 0 8px 32px rgba(13, 110, 253, 0.12);
+  border-color: rgba(99, 199, 67, 0.4);
+  box-shadow: 0 8px 28px rgba(85, 184, 59, 0.1);
 }
 
 .hero {
   position: relative;
   overflow: hidden;
   padding: 32px;
-  background: linear-gradient(120deg, rgba(25, 30, 45, 0.94), rgba(20, 25, 40, 0.9));
+  background: linear-gradient(120deg, rgba(27, 43, 24, 0.94), rgba(30, 31, 23, 0.92));
+}
+
+.hero::before {
+  position: absolute;
+  inset: auto 0 0;
+  height: 7px;
+  content: "";
+  background: repeating-linear-gradient(90deg, #568b36 0 24px, #805637 24px 48px);
 }
 
 .hero::after {
@@ -139,7 +152,7 @@ section {
   inset: 0 0 auto;
   height: 2px;
   content: "";
-  background: linear-gradient(90deg, transparent, var(--gk-info), var(--gk-primary), transparent);
+  background: linear-gradient(90deg, transparent, var(--gk-primary), var(--gk-info), transparent);
   opacity: 0.8;
 }
 
@@ -184,10 +197,10 @@ section {
   place-items: center;
   margin-bottom: 10px;
   padding: 0 7px;
-  border: 1px solid rgba(13, 202, 240, 0.2);
-  border-radius: 7px;
+  border: 1px solid rgba(99, 199, 67, 0.25);
+  border-radius: 5px;
   color: var(--gk-info) !important;
-  background: rgba(13, 202, 240, 0.08);
+  background: rgba(99, 199, 67, 0.08);
   font-size: 0.62rem !important;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -242,9 +255,9 @@ h2 {
 .notice,
 .warning {
   padding: 13px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(165, 211, 124, 0.15);
   border-left: 3px solid var(--gk-info);
-  border-radius: 12px;
+  border-radius: 8px;
   color: rgba(255, 255, 255, 0.82);
   background: rgba(255, 255, 255, 0.035);
 }
@@ -254,8 +267,8 @@ h2 {
 }
 
 .glass-alert-info {
-  border-left-color: var(--gk-info);
-  background: rgba(13, 202, 240, 0.06);
+  border-left-color: var(--gk-primary);
+  background: rgba(99, 199, 67, 0.055);
 }
 
 .warning {
@@ -263,7 +276,7 @@ h2 {
 }
 
 .glass-alert-warning {
-  background: rgba(255, 193, 7, 0.055);
+  background: rgba(229, 173, 60, 0.055);
 }
 
 #data-status {
@@ -293,9 +306,9 @@ h2 {
 
 .glass-toolbar {
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(165, 211, 124, 0.12);
+  border-radius: 8px;
+  background: rgba(16, 21, 14, 0.45);
 }
 
 .table-toolbar label {
@@ -310,9 +323,9 @@ h2 {
 
 .glass-input:focus,
 .glass-select:focus {
-  border-color: rgba(13, 202, 240, 0.6);
+  border-color: rgba(66, 215, 196, 0.65);
   background-color: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 0 0 3px rgba(13, 202, 240, 0.13);
+  box-shadow: 0 0 0 3px rgba(66, 215, 196, 0.13);
 }
 
 .table-toolbar input,
@@ -320,10 +333,10 @@ h2 {
   min-height: 38px;
   max-width: 100%;
   padding: 7px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
+  border: 1px solid rgba(165, 211, 124, 0.17);
+  border-radius: 6px;
   color: #fff;
-  background: rgba(15, 17, 21, 0.92);
+  background: rgba(16, 21, 14, 0.92);
   font: inherit;
 }
 
@@ -339,7 +352,7 @@ h2 {
 .table-toolbar select:focus-visible,
 .sort-button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--gk-info);
+  outline: 2px solid var(--gk-primary);
   outline-offset: 2px;
 }
 
@@ -353,18 +366,19 @@ a:focus-visible {
   width: fit-content;
   min-height: 24px;
   padding: 4px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 50rem;
+  border: 1px solid rgba(165, 211, 124, 0.2);
+  border-radius: 5px;
   color: #fff;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.07);
   font-size: 0.74rem;
   line-height: 1.2;
   white-space: nowrap;
 }
 
 .badge-glass-primary {
-  border-color: rgba(13, 110, 253, 0.45);
-  background: rgba(13, 110, 253, 0.22);
+  border-color: rgba(99, 199, 67, 0.38);
+  color: #b7ee94;
+  background: rgba(99, 199, 67, 0.14);
 }
 
 .hero-badges {
@@ -381,10 +395,10 @@ a:focus-visible {
   justify-content: center;
   min-height: 34px;
   padding: 6px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
+  border: 1px solid rgba(165, 211, 124, 0.16);
+  border-radius: 6px;
   color: rgba(255, 255, 255, 0.84);
-  background: rgba(255, 255, 255, 0.045);
+  background: rgba(255, 255, 255, 0.04);
   font: inherit;
   font-size: 0.8rem;
   text-decoration: none;
@@ -395,20 +409,20 @@ a:focus-visible {
 .glass-nav .glass-btn:hover,
 .glass-btn:hover {
   transform: translateY(-1px);
-  border-color: rgba(13, 202, 240, 0.45);
+  border-color: rgba(99, 199, 67, 0.45);
   color: #fff;
-  background: rgba(13, 110, 253, 0.16);
+  background: rgba(99, 199, 67, 0.1);
 }
 
 .btn-glass-primary {
-  border-color: rgba(13, 110, 253, 0.6) !important;
+  border-color: rgba(99, 199, 67, 0.55) !important;
   color: #fff !important;
-  background: rgba(13, 110, 253, 0.3) !important;
+  background: rgba(99, 199, 67, 0.2) !important;
 }
 
 .btn-glass-primary:hover {
   border-color: var(--gk-primary) !important;
-  background: rgba(13, 110, 253, 0.52) !important;
+  background: rgba(99, 199, 67, 0.34) !important;
 }
 
 .glass-sort-button {
@@ -428,8 +442,7 @@ a:focus-visible {
 }
 
 .matrix-scroll,
-.table-scroll,
-.chart-scroll {
+.table-scroll {
   overflow: auto;
   overscroll-behavior-inline: contain;
   scrollbar-color: rgba(255, 255, 255, 0.22) var(--gk-bg);
@@ -465,7 +478,7 @@ th {
   z-index: 1;
   color: #fff;
   white-space: nowrap;
-  background: rgba(25, 30, 45, 0.96);
+  background: rgba(25, 37, 22, 0.98);
 }
 
 .sort-button {
@@ -475,7 +488,7 @@ th {
 
 .sort-button::after {
   padding-left: 5px;
-  color: var(--gk-info);
+  color: var(--gk-primary);
   content: "↕";
   opacity: 0.65;
 }
@@ -503,16 +516,16 @@ tbody tr td {
 }
 
 tbody tr:hover td {
-  background: rgba(13, 110, 253, 0.13);
+  background: rgba(99, 199, 67, 0.09);
 }
 
 .yes {
-  color: #5fe0a0;
+  color: #79da54;
   font-weight: 650;
 }
 
 .no {
-  color: var(--gk-warning);
+  color: #f0bf57;
 }
 
 .small {
@@ -534,94 +547,106 @@ code {
 }
 
 a {
-  color: #64d9f3;
-  text-decoration-color: rgba(100, 217, 243, 0.4);
+  color: #60d9c9;
+  text-decoration-color: rgba(96, 217, 201, 0.42);
   text-underline-offset: 2px;
 }
 
 a:hover {
-  color: #a1edff;
+  color: #a2f5e8;
 }
 
 .source-badge {
   min-height: 20px;
   padding: 2px 7px;
-  color: #64d9f3;
+  color: #60d9c9;
   font-size: 0.67rem;
   text-decoration: none;
 }
 
 .table-file-link {
-  color: #64d9f3;
+  color: #60d9c9;
   font-weight: 600;
 }
 
 figure {
-  margin: 20px 0 28px;
+  margin: 0;
+}
+
+.charts-section > .small {
+  margin: 0 0 14px;
+}
+
+.chart-toolbar {
+  width: fit-content;
+  min-width: min(100%, 240px);
+  margin-bottom: 16px;
+}
+
+.pie-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .chart-card {
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.035);
+  min-width: 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.chart-card:first-child {
+  border-top: 2px solid var(--gk-primary);
+}
+
+.chart-card:last-child {
+  border-top: 2px solid var(--gk-warning);
 }
 
 figcaption {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   color: #fff;
-  font-weight: 650;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.chart-legend {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin: 8px 0;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.82rem;
-}
-
-.chart-legend span {
-  display: inline-flex;
+.pie-chart {
+  display: grid;
+  grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
   align-items: center;
-  gap: 6px;
-}
-
-.chart-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: var(--swatch);
+  gap: 14px;
+  overflow: visible;
 }
 
 .chart-svg {
   display: block;
   width: 100%;
-  min-width: 680px;
+  max-width: 190px;
   height: auto;
-  overflow: visible;
+  justify-self: center;
 }
 
-.chart-svg text {
-  fill: rgba(255, 255, 255, 0.65);
-  font-family: inherit;
-  font-size: 12px;
+.pie-legend {
+  display: grid;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
 }
 
-.chart-svg .chart-version,
-.chart-svg .chart-value {
-  fill: #fff;
+.pie-legend span {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
 }
 
-.chart-svg .chart-version {
-  font-weight: 650;
-}
-
-.chart-svg .chart-value {
-  font-size: 11px;
-}
-
-.chart-svg .chart-track {
-  fill: rgba(255, 255, 255, 0.07);
+.pie-swatch {
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  background: var(--swatch);
 }
 
 .glass-step-list {
@@ -636,8 +661,8 @@ figcaption {
   position: relative;
   min-height: 42px;
   padding: 12px 14px 12px 48px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border: 1px solid rgba(165, 211, 124, 0.14);
+  border-radius: 7px;
   background: rgba(255, 255, 255, 0.025);
   counter-increment: migration-step;
 }
@@ -650,10 +675,10 @@ figcaption {
   width: 25px;
   height: 25px;
   place-items: center;
-  border: 1px solid rgba(13, 202, 240, 0.25);
-  border-radius: 8px;
-  color: var(--gk-info);
-  background: rgba(13, 202, 240, 0.08);
+  border: 1px solid rgba(99, 199, 67, 0.25);
+  border-radius: 5px;
+  color: var(--gk-primary);
+  background: rgba(99, 199, 67, 0.08);
   content: counter(migration-step, decimal-leading-zero);
   font-size: 0.7rem;
   font-weight: 700;
@@ -697,6 +722,14 @@ figcaption {
 
   .glass-nav-links .glass-btn {
     flex: 0 0 auto;
+  }
+
+  .pie-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pie-chart {
+    grid-template-columns: minmax(130px, 180px) minmax(0, 1fr);
   }
 
   section {

@@ -24,7 +24,7 @@
 <header class="hero glass-card" id="report-top">
 <h1>Informe de actualización máxima compatible</h1>
 <div class="hero-badges">
-<span class="badge-glass badge-glass-primary">GlassKit · Dark Base</span>
+<span class="badge-glass badge-glass-primary">Minecraft · GlassKit</span>
 <span class="badge-glass">Actual: Minecraft 1.20.1 + Forge 47.4.10</span>
 </div>
 <p>Crafters Modpack 1.1.0 · consulta: 12 de diciembre de 2026</p>
@@ -91,15 +91,21 @@
 </section>
 <section class="charts-section glass-panel" id="charts-section" aria-labelledby="charts-title">
 <h2 id="charts-title">Gráficas de cobertura</h2>
-<p class="small">Comparación de mods con archivo localizado por versión de Minecraft y loader.</p>
-<figure class="glass-card chart-card" data-lazy-chart>
-<figcaption>Cobertura por loader</figcaption>
-<div id="compat-chart" class="chart-scroll" aria-label="Gráfica de cobertura por loader"></div>
+<p class="small">Distribución de compatibilidad para la versión elegida.</p>
+<div class="table-toolbar glass-toolbar chart-toolbar">
+<label for="chart-version">Minecraft</label>
+<select id="chart-version" class="glass-select"></select>
+</div>
+<div class="pie-grid">
+<figure class="glass-card chart-card">
+<figcaption id="compat-chart-title">Cobertura por loader</figcaption>
+<div id="compat-chart" class="pie-chart" aria-labelledby="compat-chart-title"></div>
 </figure>
-<figure class="glass-card chart-card" data-lazy-chart>
-<figcaption>Archivos con release estable</figcaption>
-<div id="stable-chart" class="chart-scroll" aria-label="Gráfica de releases estables por loader"></div>
+<figure class="glass-card chart-card">
+<figcaption id="stable-chart-title">Estado de los archivos</figcaption>
+<div id="stable-chart" class="pie-chart" aria-labelledby="stable-chart-title"></div>
 </figure>
+</div>
 </section>
 <section class="glass-panel" id="migration-section">
 <h2>Plan de migración recomendado</h2>

@@ -252,13 +252,26 @@ function svgElement(name, attributes = {}) {
   return element;
 }
 
-function renderChart(container, versions, series, title) {
-  const maximum = Math.max(1, ...versions.map((version) => version.total));
-  const labelWidth = 100;
-  const barWidth = 520;
-  const rowHeight = 48;
+function pieSectorPath(center, radius, startAngle, endAngle) {
+  const radians = (angle) => ((angle - 90) * Math.PI) / 180;
+  const start = {
+    x: center + radius * Math.cos(radians(startAngle)),
+    y: center + radius * Math.sin(radians(startAngle)),
+  };
+  const end = {
+    x: center + radius * Math.cos(radians(endAngle)),
+    y: center + radius * Math.sin(radians(endAngle)),
+  };
+  const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+  return `M ${center} ${center} L ${start.x} ${start.y} A ${radius} ${radius} 0 ${largeArc} 1 ${end.x} ${end.y} Z`;
+}
+
+function renderPieChart(container, segments, title) {
+  const total = segments.reduce((sum, segment) => sum + segment.value, 0);
+  const center = 110;
+  const radius = 96;
   const svg = svgElement("svg", {
-    viewBox: `0 0 760 ${versions.length * rowHeight + 8}`,
+    viewBox: "0 0 220 220",
     class: "chart-svg",
     role: "img",
     "aria-label": title,
@@ -266,52 +279,90 @@ function renderChart(container, versions, series, title) {
   const svgTitle = svgElement("title");
   svgTitle.textContent = title;
   svg.append(svgTitle);
+  const svgDescription = svgElement("desc");
+  svgDescription.textContent = segments
+    .map((segment) => `${segment.label}: ${segment.value} de ${total}`)
+    .join(". ");
+  svg.append(svgDescription);
 
-  for (const [rowIndex, version] of versions.entries()) {
-    const y = rowIndex * rowHeight + 5;
-    const label = svgElement("text", { x: 0, y: y + 13, class: "chart-version" });
-    label.textContent = version.minecraft;
-    svg.append(label);
-    for (const [seriesIndex, item] of series.entries()) {
-      const barY = y + seriesIndex * 12;
-      const track = svgElement("rect", {
-        x: labelWidth,
-        y: barY,
-        width: barWidth,
-        height: 8,
-        rx: 4,
-        class: "chart-track",
-      });
-      const value = Number(version[item.key] || 0);
-      const bar = svgElement("rect", {
-        x: labelWidth,
-        y: barY,
-        width: Math.max(value ? 1 : 0, (value / maximum) * barWidth),
-        height: 8,
-        rx: 4,
-        fill: item.color,
-      });
-      const valueLabel = svgElement("text", {
-        x: labelWidth + barWidth + 10,
-        y: barY + 8,
-        class: "chart-value",
-      });
-      valueLabel.textContent = String(value);
-      svg.append(track, bar, valueLabel);
+  if (total > 0) {
+    if (segments.filter((segment) => segment.value > 0).length === 1) {
+      const segment = segments.find((item) => item.value > 0);
+      svg.append(svgElement("circle", {
+        cx: center,
+        cy: center,
+        r: radius,
+        fill: segment.color,
+      }));
+    } else {
+      let angle = 0;
+      for (const segment of segments) {
+        if (segment.value <= 0) continue;
+        const nextAngle = angle + (segment.value / total) * 360;
+        const slice = svgElement("path", {
+          d: pieSectorPath(center, radius, angle, nextAngle),
+          fill: segment.color,
+          stroke: "var(--gk-bg)",
+          "stroke-width": 2,
+        });
+        const sliceTitle = svgElement("title");
+        sliceTitle.textContent = `${segment.label}: ${segment.value} (${((segment.value / total) * 100).toFixed(1)}%)`;
+        slice.append(sliceTitle);
+        svg.append(slice);
+        angle = nextAngle;
+      }
     }
   }
 
   const legend = document.createElement("div");
-  legend.className = "chart-legend";
-  for (const item of series) {
+  legend.className = "pie-legend";
+  for (const segment of segments) {
     const entry = document.createElement("span");
     const swatch = document.createElement("i");
-    swatch.className = "chart-swatch";
-    swatch.style.setProperty("--swatch", item.color);
-    entry.append(swatch, document.createTextNode(item.label));
+    swatch.className = "pie-swatch";
+    swatch.style.setProperty("--swatch", segment.color);
+    const percent = total ? ((segment.value / total) * 100).toFixed(1) : "0.0";
+    entry.append(swatch, document.createTextNode(`${segment.label}: ${segment.value} (${percent}%)`));
     legend.append(entry);
   }
-  container.replaceChildren(legend, svg);
+  container.replaceChildren(svg, legend);
+}
+
+function compatibilitySegments(version) {
+  const both = Math.max(0, version.forgeFound + version.neoForgeFound - version.found);
+  return [
+    { label: "Forge solo", value: version.forgeFound - both, color: "var(--series-forge)" },
+    { label: "NeoForge solo", value: version.neoForgeFound - both, color: "var(--series-neoforge)" },
+    { label: "Ambos loaders", value: both, color: "var(--series-any)" },
+    { label: "Sin archivo", value: version.total - version.found, color: "var(--mc-dirt)" },
+  ];
+}
+
+function releaseSegments(version) {
+  return [
+    { label: "Release estable", value: version.stableFound, color: "var(--series-forge)" },
+    { label: "Solo vista previa", value: version.previewOnly, color: "var(--gk-warning)" },
+    { label: "Sin archivo", value: version.total - version.found, color: "var(--mc-stone)" },
+  ];
+}
+
+function renderSelectedCharts(data, chartVersionSelect) {
+  const version = data.versions.find((item) => item.minecraft === chartVersionSelect.value);
+  if (!version) return;
+  document.querySelector("#compat-chart-title").textContent =
+    `Cobertura por loader · Minecraft ${version.minecraft}`;
+  document.querySelector("#stable-chart-title").textContent =
+    `Estado de archivos · Minecraft ${version.minecraft}`;
+  renderPieChart(
+    document.querySelector("#compat-chart"),
+    compatibilitySegments(version),
+    `Cobertura por loader para Minecraft ${version.minecraft}`,
+  );
+  renderPieChart(
+    document.querySelector("#stable-chart"),
+    releaseSegments(version),
+    `Estado de archivos para Minecraft ${version.minecraft}`,
+  );
 }
 
 function observeNearViewport(element, callback) {
@@ -361,18 +412,21 @@ async function loadReport() {
     for (const table of [coverageTable, modsTable, jarsTable]) setupSortable(table);
     renderCoverage(data.versions);
 
-    observeNearViewport(document.querySelector("#compat-chart").closest("figure"), () => {
-      renderChart(document.querySelector("#compat-chart"), data.versions, [
-        { key: "forgeFound", label: "Forge", color: "var(--series-forge)" },
-        { key: "neoForgeFound", label: "NeoForge", color: "var(--series-neoforge)" },
-        { key: "found", label: "Cualquiera", color: "var(--series-any)" },
-      ], "Mods con archivo Forge, NeoForge o cualquiera, por versión de Minecraft");
+    const chartVersionSelect = document.querySelector("#chart-version");
+    chartVersionSelect.replaceChildren();
+    for (const version of data.versions) {
+      const option = cell("option", version.minecraft);
+      option.value = version.minecraft;
+      chartVersionSelect.append(option);
+    }
+    chartVersionSelect.value = recommendation.minecraft;
+    let chartsLoaded = false;
+    chartVersionSelect.addEventListener("change", () => {
+      if (chartsLoaded) renderSelectedCharts(data, chartVersionSelect);
     });
-    observeNearViewport(document.querySelector("#stable-chart").closest("figure"), () => {
-      renderChart(document.querySelector("#stable-chart"), data.versions, [
-        { key: "stableForge", label: "Forge estable", color: "var(--series-forge)" },
-        { key: "stableNeoForge", label: "NeoForge estable", color: "var(--series-neoforge)" },
-      ], "Mods con archivos Forge y NeoForge estables, por versión de Minecraft");
+    observeNearViewport(document.querySelector("#charts-section"), () => {
+      chartsLoaded = true;
+      renderSelectedCharts(data, chartVersionSelect);
     });
     observeNearViewport(document.querySelector("#mods-table"), () => {
       renderModsBatched(data.mods, data.versions, recommendation.minecraft);
