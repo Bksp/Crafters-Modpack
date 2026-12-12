@@ -1,22 +1,24 @@
 :root {
   color-scheme: dark;
-  --gk-bg: #10150e;
-  --gk-grad-1: #1b2b18;
-  --gk-grad-2: #21190f;
-  --gk-grad-3: #0f1410;
+  --gk-bg: #0a120d;
+  --gk-grad-1: rgba(15, 30, 20, 1);
+  --gk-grad-2: rgba(10, 40, 15, 1);
+  --gk-grad-3: rgba(10, 25, 15, 1);
   --gk-light-bg: rgba(255, 255, 255, 0.05);
-  --gk-light-border: rgba(165, 211, 124, 0.18);
+  --gk-light-border: rgba(255, 255, 255, 0.1);
   --gk-light-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
   --gk-blur: 10px;
-  --gk-primary: #63c743;
-  --gk-info: #42d7c4;
-  --gk-success: #55b83b;
-  --gk-warning: #e5ad3c;
-  --mc-dirt: #805637;
-  --mc-stone: #747b83;
-  --series-forge: #55b83b;
-  --series-neoforge: #38b6aa;
-  --series-any: #5b9fe2;
+  --gk-primary: #28a745;
+  --gk-secondary: #8b5a2b;
+  --gk-success: #20c997;
+  --gk-warning: #ffc107;
+  --gk-danger: #d9534f;
+  --gk-info: #17a2b8;
+  --mc-dirt: var(--gk-secondary);
+  --mc-stone: var(--gk-danger);
+  --series-forge: var(--gk-primary);
+  --series-neoforge: var(--gk-info);
+  --series-any: var(--gk-success);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -37,8 +39,8 @@ body {
   color: #fff;
   background-color: var(--gk-bg);
   background-image:
-    linear-gradient(rgba(185, 225, 148, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(185, 225, 148, 0.025) 1px, transparent 1px),
+    linear-gradient(rgba(40, 167, 69, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 167, 69, 0.025) 1px, transparent 1px),
     radial-gradient(at 0% 0%, var(--gk-grad-1) 0%, transparent 50%),
     radial-gradient(at 100% 100%, var(--gk-grad-2) 0%, transparent 50%),
     radial-gradient(at 50% 50%, var(--gk-grad-3) 0%, transparent 50%);
@@ -65,7 +67,7 @@ main {
   padding: 10px 14px;
   border: 1px solid var(--gk-light-border);
   border-radius: 10px;
-  background: rgba(16, 21, 14, 0.92);
+  background: rgba(10, 18, 13, 0.92);
   box-shadow: var(--gk-light-shadow);
   -webkit-backdrop-filter: blur(var(--gk-blur));
   backdrop-filter: blur(var(--gk-blur));
@@ -96,10 +98,10 @@ main {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid rgba(99, 199, 67, 0.48);
+  border: 1px solid rgba(40, 167, 69, 0.48);
   border-radius: 6px;
   color: #fff;
-  background: rgba(99, 199, 67, 0.16);
+  background: rgba(40, 167, 69, 0.16);
   font-size: 0.8rem;
   font-weight: 750;
 }
@@ -128,15 +130,15 @@ section {
 }
 
 .glass-card:hover {
-  border-color: rgba(99, 199, 67, 0.4);
-  box-shadow: 0 8px 28px rgba(85, 184, 59, 0.1);
+  border-color: rgba(40, 167, 69, 0.4);
+  box-shadow: 0 8px 28px rgba(40, 167, 69, 0.1);
 }
 
 .hero {
   position: relative;
   overflow: hidden;
   padding: 32px;
-  background: linear-gradient(120deg, rgba(27, 43, 24, 0.94), rgba(30, 31, 23, 0.92));
+  background: linear-gradient(120deg, rgba(15, 30, 20, 0.94), rgba(10, 40, 15, 0.92));
 }
 
 .hero::before {
@@ -144,7 +146,7 @@ section {
   inset: auto 0 0;
   height: 7px;
   content: "";
-  background: repeating-linear-gradient(90deg, #568b36 0 24px, #805637 24px 48px);
+  background: repeating-linear-gradient(90deg, var(--gk-primary) 0 24px, var(--mc-dirt) 24px 48px);
 }
 
 .hero::after {
@@ -197,10 +199,10 @@ section {
   place-items: center;
   margin-bottom: 10px;
   padding: 0 7px;
-  border: 1px solid rgba(99, 199, 67, 0.25);
+  border: 1px solid rgba(40, 167, 69, 0.25);
   border-radius: 5px;
   color: var(--gk-info) !important;
-  background: rgba(99, 199, 67, 0.08);
+  background: rgba(40, 167, 69, 0.08);
   font-size: 0.62rem !important;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -255,7 +257,7 @@ h2 {
 .notice,
 .warning {
   padding: 13px 15px;
-  border: 1px solid rgba(165, 211, 124, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-left: 3px solid var(--gk-info);
   border-radius: 8px;
   color: rgba(255, 255, 255, 0.82);
@@ -268,7 +270,7 @@ h2 {
 
 .glass-alert-info {
   border-left-color: var(--gk-primary);
-  background: rgba(99, 199, 67, 0.055);
+  background: rgba(40, 167, 69, 0.055);
 }
 
 .warning {
@@ -276,7 +278,7 @@ h2 {
 }
 
 .glass-alert-warning {
-  background: rgba(229, 173, 60, 0.055);
+  background: rgba(255, 193, 7, 0.055);
 }
 
 #data-status {
@@ -306,7 +308,7 @@ h2 {
 
 .glass-toolbar {
   padding: 12px;
-  border: 1px solid rgba(165, 211, 124, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   background: rgba(16, 21, 14, 0.45);
 }
@@ -323,15 +325,15 @@ h2 {
 
 .glass-input:focus,
 .glass-select:focus {
-  border-color: rgba(66, 215, 196, 0.65);
+  border-color: rgba(23, 162, 184, 0.65);
   background-color: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 0 0 3px rgba(66, 215, 196, 0.13);
+  box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.13);
 }
 
 .table-toolbar select.glass-select {
   appearance: none;
   padding-right: 32px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2363c743' stroke-linecap='square' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2328a745' stroke-linecap='square' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
   background-size: 12px;
@@ -339,7 +341,7 @@ h2 {
 
 .table-toolbar select.glass-select option {
   color: #fff;
-  background: #182318;
+  background: #0f1e14;
 }
 
 .table-toolbar input,
@@ -347,10 +349,10 @@ h2 {
   min-height: 38px;
   max-width: 100%;
   padding: 7px 10px;
-  border: 1px solid rgba(165, 211, 124, 0.17);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 6px;
   color: #fff;
-  background-color: rgba(16, 21, 14, 0.92);
+  background-color: rgba(10, 18, 13, 0.92);
   font: inherit;
 }
 
@@ -380,7 +382,7 @@ a:focus-visible {
   width: fit-content;
   min-height: 24px;
   padding: 4px 9px;
-  border: 1px solid rgba(165, 211, 124, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 5px;
   color: #fff;
   background: rgba(255, 255, 255, 0.07);
@@ -390,9 +392,9 @@ a:focus-visible {
 }
 
 .badge-glass-primary {
-  border-color: rgba(99, 199, 67, 0.38);
-  color: #b7ee94;
-  background: rgba(99, 199, 67, 0.14);
+  border-color: rgba(40, 167, 69, 0.38);
+  color: var(--gk-success);
+  background: rgba(40, 167, 69, 0.14);
 }
 
 .hero-badges {
@@ -409,7 +411,7 @@ a:focus-visible {
   justify-content: center;
   min-height: 34px;
   padding: 6px 11px;
-  border: 1px solid rgba(165, 211, 124, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 6px;
   color: rgba(255, 255, 255, 0.84);
   background: rgba(255, 255, 255, 0.04);
@@ -423,20 +425,20 @@ a:focus-visible {
 .glass-nav .glass-btn:hover,
 .glass-btn:hover {
   transform: translateY(-1px);
-  border-color: rgba(99, 199, 67, 0.45);
+  border-color: rgba(40, 167, 69, 0.45);
   color: #fff;
-  background: rgba(99, 199, 67, 0.1);
+  background: rgba(40, 167, 69, 0.1);
 }
 
 .btn-glass-primary {
-  border-color: rgba(99, 199, 67, 0.55) !important;
+  border-color: rgba(40, 167, 69, 0.55) !important;
   color: #fff !important;
-  background: rgba(99, 199, 67, 0.2) !important;
+  background: rgba(40, 167, 69, 0.2) !important;
 }
 
 .btn-glass-primary:hover {
   border-color: var(--gk-primary) !important;
-  background: rgba(99, 199, 67, 0.34) !important;
+  background: rgba(40, 167, 69, 0.34) !important;
 }
 
 .glass-sort-button {
@@ -492,7 +494,7 @@ th {
   z-index: 1;
   color: #fff;
   white-space: nowrap;
-  background: rgba(25, 37, 22, 0.98);
+  background: rgba(15, 30, 20, 0.98);
 }
 
 .sort-button {
@@ -530,16 +532,16 @@ tbody tr td {
 }
 
 tbody tr:hover td {
-  background: rgba(99, 199, 67, 0.09);
+  background: rgba(40, 167, 69, 0.09);
 }
 
 .yes {
-  color: #79da54;
+  color: var(--gk-success);
   font-weight: 650;
 }
 
 .no {
-  color: #f0bf57;
+  color: var(--gk-warning);
 }
 
 .small {
@@ -554,32 +556,32 @@ tbody tr:hover td {
 }
 
 code {
-  color: #b7c8f5;
+  color: var(--gk-info);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.78rem;
   overflow-wrap: anywhere;
 }
 
 a {
-  color: #60d9c9;
-  text-decoration-color: rgba(96, 217, 201, 0.42);
+  color: var(--gk-info);
+  text-decoration-color: rgba(23, 162, 184, 0.42);
   text-underline-offset: 2px;
 }
 
 a:hover {
-  color: #a2f5e8;
+  color: var(--gk-success);
 }
 
 .source-badge {
   min-height: 20px;
   padding: 2px 7px;
-  color: #60d9c9;
+  color: var(--gk-info);
   font-size: 0.67rem;
   text-decoration: none;
 }
 
 .table-file-link {
-  color: #60d9c9;
+  color: var(--gk-info);
   font-weight: 600;
 }
 
@@ -600,9 +602,9 @@ figure {
 .version-chart-card {
   min-width: 0;
   padding: 12px;
-  border: 1px solid rgba(165, 211, 124, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
-  background: rgba(16, 21, 14, 0.42);
+  background: rgba(10, 18, 13, 0.42);
 }
 
 .version-chart-card:nth-child(odd) {
@@ -619,7 +621,7 @@ figure {
   border-left: 3px solid var(--gk-primary);
   border-radius: 3px;
   color: #fff;
-  background: rgba(99, 199, 67, 0.07);
+  background: rgba(40, 167, 69, 0.07);
   font-size: 0.82rem;
   font-weight: 600;
 }
@@ -633,7 +635,7 @@ figure {
 .pie-mini {
   min-width: 0;
   padding: 8px;
-  border: 1px solid rgba(165, 211, 124, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.018);
 }
@@ -695,7 +697,7 @@ figcaption {
   position: relative;
   min-height: 42px;
   padding: 12px 14px 12px 48px;
-  border: 1px solid rgba(165, 211, 124, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.025);
   counter-increment: migration-step;
@@ -709,10 +711,10 @@ figcaption {
   width: 25px;
   height: 25px;
   place-items: center;
-  border: 1px solid rgba(99, 199, 67, 0.25);
+  border: 1px solid rgba(40, 167, 69, 0.25);
   border-radius: 5px;
   color: var(--gk-primary);
-  background: rgba(99, 199, 67, 0.08);
+  background: rgba(40, 167, 69, 0.08);
   content: counter(migration-step, decimal-leading-zero);
   font-size: 0.7rem;
   font-weight: 700;
