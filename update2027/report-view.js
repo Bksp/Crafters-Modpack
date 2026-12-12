@@ -27,7 +27,7 @@ function compareValues(left, right) {
 function setupSortable(table) {
   for (const [index, header] of [...table.querySelectorAll("thead th")].entries()) {
     const label = header.textContent.trim();
-    const button = cell("button", label, "sort-button");
+    const button = cell("button", label, "glass-btn glass-sort-button sort-button");
     button.type = "button";
     button.addEventListener("click", () => {
       const direction = header.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
@@ -94,7 +94,7 @@ function renderModRow(mod, versions) {
   sourceLine.className = "small";
   for (const [index, source] of sources.entries()) {
     if (index > 0) sourceLine.append(document.createTextNode(" · "));
-    const link = cell("a", source.provider);
+    const link = cell("a", source.provider, "badge-glass source-badge");
     link.href = source.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -119,7 +119,7 @@ function renderModRow(mod, versions) {
     );
     if (release) {
       if (release.url) {
-        const link = cell("a", release.version);
+        const link = cell("a", release.version, "table-file-link");
         link.href = release.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -343,6 +343,9 @@ async function loadReport() {
     document.querySelector("#compatible-count").textContent =
       `${recommendation.unionCount} / ${recommendedVersion.total}`;
     document.querySelector("#compatible-percent").textContent = `${recommendation.percent}%`;
+    const coverageProgress = document.querySelector("#coverage-progress");
+    coverageProgress.style.width = `${recommendation.percent}%`;
+    coverageProgress.parentElement.setAttribute("aria-valuenow", recommendation.percent);
     document.querySelector("#unresolved-count").textContent = String(data.unresolvedSources);
     document.querySelector("#recommendation-title").textContent =
       `Máxima cobertura verificada: Minecraft ${recommendation.minecraft} + ${recommendation.loader}.`;

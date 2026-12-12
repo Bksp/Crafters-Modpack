@@ -9,47 +9,69 @@
 </head>
 <body>
 <main>
-<header class="hero">
+<nav class="glass-nav" aria-label="Navegación del informe">
+<a class="glass-brand" href="#report-top">
+<span class="glass-brand-mark">CM</span>
+<span><b>Crafters Modpack</b><small>Informe de compatibilidad</small></span>
+</a>
+<div class="glass-nav-links">
+<a class="glass-btn btn-glass-secondary" href="#summary-section">Resumen</a>
+<a class="glass-btn btn-glass-secondary" href="#coverage-section">Cobertura</a>
+<a class="glass-btn btn-glass-secondary" href="#charts-section">Gráficas</a>
+<a class="glass-btn btn-glass-primary" href="#matrix-section">Matriz</a>
+</div>
+</nav>
+<header class="hero glass-card" id="report-top">
 <h1>Informe de actualización máxima compatible</h1>
+<div class="hero-badges">
+<span class="badge-glass badge-glass-primary">GlassKit · Dark Base</span>
+<span class="badge-glass">Actual: Minecraft 1.20.1 + Forge 47.4.10</span>
+</div>
 <p>Crafters Modpack 1.1.0 · consulta: 12 de diciembre de 2026</p>
-<p>Actual: <b>Minecraft 1.20.1 + Forge 47.4.10</b>
-</p>
 </header>
-<div class="cards">
-<div class="card">
+<div class="cards glass-grid">
+<div class="card glass-card stat-card">
+<span class="stat-icon" aria-hidden="true">MC</span>
 <b id="recommended-version">1.21.1</b>
 <span id="recommended-loader">NeoForge recomendado</span>
 </div>
-<div class="card">
+<div class="card glass-card stat-card">
+<span class="stat-icon" aria-hidden="true">MODS</span>
 <b id="compatible-count">194 / 229</b>
 <span>Mods con archivo Forge o NeoForge</span>
 </div>
-<div class="card">
+<div class="card glass-card stat-card">
+<span class="stat-icon" aria-hidden="true">%</span>
 <b id="compatible-percent">84.7%</b>
 <span>Cobertura de la lista completa</span>
+<div class="glass-progress" role="progressbar" aria-label="Cobertura de compatibilidad" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84.7">
+<span id="coverage-progress"></span>
 </div>
-<div class="card">
+</div>
+<div class="card glass-card stat-card">
+<span class="stat-icon" aria-hidden="true">!</span>
 <b id="unresolved-count">1</b>
 <span>Mod sin fuente pública localizada</span>
 </div>
 </div>
-<p id="data-status" role="status" aria-live="polite">Cargando las tablas del informe...</p>
-<section>
+<p id="data-status" class="status-line" role="status" aria-live="polite">Cargando las tablas del informe...</p>
+<section class="glass-panel" id="summary-section">
 <h2>Conclusión</h2>
-<div class="notice">
+<div class="notice glass-alert glass-alert-info">
 <b id="recommendation-title">Máxima cobertura verificada: Minecraft 1.21.1 + NeoForge.</b>
 <span id="recommendation-detail">194 de 229 mods tienen archivo publicado para Forge o NeoForge; NeoForge llega a 169, incluidos 154 con canal release estable.</span>
 </div>
 <p>Se revisaron de nuevo los proyectos por sus IDs de CurseForge y las fuentes de los JAR directos. Esto reemplaza la búsqueda previa, que dejó fuera muchos proyectos. La lista incluye 227 manifiestos y 2 JAR adicionales sin manifiesto.</p>
 </section>
-<section>
+<section class="glass-panel" id="coverage-section">
 <h2>Cobertura por versión</h2>
-<div class="table-toolbar">
+<div class="table-toolbar glass-toolbar">
 <label for="coverage-filter">Filtrar versión</label>
-<input id="coverage-filter" type="search" placeholder="Ej. 1.21.1" autocomplete="off">
-<span id="coverage-count" class="small" aria-live="polite"></span>
+<input id="coverage-filter" class="glass-input" type="search" placeholder="Ej. 1.21.1" autocomplete="off">
+<span id="coverage-count" class="small badge-glass" aria-live="polite"></span>
 </div>
-<table id="coverage-table" data-sortable>
+<div class="table-scroll">
+<table id="coverage-table" class="glass-table" data-sortable>
 <thead>
 <tr>
 <th>Minecraft</th>
@@ -64,23 +86,24 @@
 <tr><td colspan="6">Cargando datos…</td></tr>
 </tbody>
 </table>
+</div>
 <p class="small">Cobertura sobre 229 mods únicos. Cuenta un archivo del catálogo con la versión exacta de Minecraft y loader Forge/NeoForge; “Con release” cuenta proyectos que tienen al menos un archivo estable. No representa una prueba conjunta del modpack.</p>
 </section>
-<section class="charts-section" aria-labelledby="charts-title">
+<section class="charts-section glass-panel" id="charts-section" aria-labelledby="charts-title">
 <h2 id="charts-title">Gráficas de cobertura</h2>
 <p class="small">Comparación de mods con archivo localizado por versión de Minecraft y loader.</p>
-<figure data-lazy-chart>
+<figure class="glass-card chart-card" data-lazy-chart>
 <figcaption>Cobertura por loader</figcaption>
 <div id="compat-chart" class="chart-scroll" aria-label="Gráfica de cobertura por loader"></div>
 </figure>
-<figure data-lazy-chart>
+<figure class="glass-card chart-card" data-lazy-chart>
 <figcaption>Archivos con release estable</figcaption>
 <div id="stable-chart" class="chart-scroll" aria-label="Gráfica de releases estables por loader"></div>
 </figure>
 </section>
-<section>
+<section class="glass-panel" id="migration-section">
 <h2>Plan de migración recomendado</h2>
-<ol>
+<ol class="glass-step-list">
 <li><b>Probar Minecraft 1.21.1 con NeoForge 21.1.268:</b> 169 mods tienen archivo NeoForge localizado; 154 tienen al menos un release estable. Forge 52.1.21 es alternativa para 70 mods (61 con release estable).</li>
 <li>
 <b>Crear una copia completa</b> del directorio de mundo y probar primero en una instancia vacía o de copia.</li>
@@ -93,34 +116,34 @@
 <li>No continuar a 26.4 sin ejecutar al menos una compilación completa 1.21.1 y una 1.21.11/26.1 como escalón intermedio con pruebas de carga y guardado.</li>
 </ol>
 </section>
-<section>
+<section class="glass-panel" id="matrix-section">
 <h2>Matriz detallada por mod</h2>
-<div class="warning">
+<div class="warning glass-alert glass-alert-warning">
 <b>Lectura:</b> cada fila enlaza el proyecto identificado. “Sin archivo Forge/NeoForge” significa que encontré el proyecto, pero no un archivo para esa versión; “Fuente no localizada” indica que no pude identificar un proyecto público. Los archivos beta/alpha aparecen con su canal.</div>
-<div class="table-toolbar table-toolbar-wrap">
+<div class="table-toolbar table-toolbar-wrap glass-toolbar">
 <label for="mod-filter">Buscar mod</label>
-<input id="mod-filter" type="search" placeholder="Nombre, archivo o fuente" autocomplete="off">
+<input id="mod-filter" class="glass-input" type="search" placeholder="Nombre, archivo o fuente" autocomplete="off">
 <label for="mod-version-filter">Versión de Minecraft</label>
-<select id="mod-version-filter">
+<select id="mod-version-filter" class="glass-select">
 <option value="">Todas</option>
 </select>
 <label for="mod-compat-filter">Disponibilidad</label>
-<select id="mod-compat-filter">
+<select id="mod-compat-filter" class="glass-select">
 <option value="all">Todos</option>
 <option value="compatible">Encontrado</option>
 <option value="missing">No encontrado</option>
 </select>
 <label for="mod-source-filter">Estado de rastreo</label>
-<select id="mod-source-filter">
+<select id="mod-source-filter" class="glass-select">
 <option value="all">Todos</option>
 <option value="tracked">Rastreado</option>
 <option value="untracked">No rastreado</option>
 </select>
 <span class="small filter-hint">El archivo se evalúa para la versión seleccionada; el rastreo se filtra por separado.</span>
-<span id="mod-count" class="small" aria-live="polite">La matriz se cargará al acercarte a esta sección.</span>
+<span id="mod-count" class="small badge-glass" aria-live="polite">La matriz se cargará al acercarte a esta sección.</span>
 </div>
-<div class="matrix-scroll">
-<table id="mods-table" class="matrix-table" data-sortable>
+<div class="matrix-scroll table-scroll">
+<table id="mods-table" class="glass-table matrix-table" data-sortable>
 <thead>
 <tr>
 <th>Mod / fuente</th>
@@ -147,15 +170,16 @@
 </table>
 </div>
 </section>
-<section>
+<section class="glass-panel">
 <h2>Archivos JAR adicionales del índice</h2>
 <p>Estos 2 JAR adicionales no tienen un manifiesto Packwiz; también están incluidos en la matriz de compatibilidad.</p>
-<div class="table-toolbar">
+<div class="table-toolbar glass-toolbar">
 <label for="jar-filter">Buscar archivo</label>
-<input id="jar-filter" type="search" placeholder="Nombre del JAR" autocomplete="off">
-<span id="jar-count" class="small" aria-live="polite"></span>
+<input id="jar-filter" class="glass-input" type="search" placeholder="Nombre del JAR" autocomplete="off">
+<span id="jar-count" class="small badge-glass" aria-live="polite"></span>
 </div>
-<table id="jars-table" data-sortable>
+<div class="table-scroll">
+<table id="jars-table" class="glass-table" data-sortable>
 <thead>
 <tr>
 <th>Archivo</th>
@@ -165,8 +189,9 @@
 <tr><td>Cargando archivos…</td></tr>
 </tbody>
 </table>
+</div>
 </section>
-<section>
+<section class="glass-panel">
 <h2>Limitaciones y fuentes</h2>
 <ul>
 <li>Se usaron los IDs de proyecto y archivos del catálogo público de CurseForge, además de versiones de <a href="https://api.modrinth.com" target="_blank">Modrinth</a> y repositorios oficiales cuando el JAR era una descarga directa. Los enlaces de cada fila apuntan a la fuente del proyecto/archivo.</li>
