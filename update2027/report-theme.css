@@ -1,0 +1,232 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --gk-blur: 15px;
+  --gk-light-bg: rgba(255, 255, 255, 0.05);
+  --gk-light-border: rgba(255, 255, 255, 0.1);
+  --gk-light-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  --gk-bg: #0f1115;
+  --gk-grad-1: rgba(25, 30, 45, 1);
+  --gk-grad-2: rgba(20, 25, 40, 1);
+  --gk-grad-3: rgba(15, 20, 30, 1);
+  --gk-primary: #0d6efd;
+  --gk-info: #0dcaf0;
+  --gk-success: #198754;
+  --gk-warning: #ffc107;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--gk-bg);
+  background-image:
+    radial-gradient(at 0% 0%, var(--gk-grad-1) 0%, transparent 50%),
+    radial-gradient(at 100% 100%, var(--gk-grad-2) 0%, transparent 50%),
+    radial-gradient(at 50% 50%, var(--gk-grad-3) 0%, transparent 50%);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1540px;
+}
+
+.hero,
+.card,
+section {
+  border: 1px solid var(--gk-light-border);
+  border-radius: 16px;
+  background: var(--gk-light-bg);
+  box-shadow: var(--gk-light-shadow);
+  -webkit-backdrop-filter: blur(var(--gk-blur));
+  backdrop-filter: blur(var(--gk-blur));
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+}
+
+.hero::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--gk-info), var(--gk-primary), transparent);
+  opacity: 0.8;
+}
+
+.hero h1 {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.hero p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cards {
+  gap: 16px;
+}
+
+.card {
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(13, 202, 240, 0.35);
+  box-shadow: 0 8px 32px rgba(13, 110, 253, 0.12);
+}
+
+.card b {
+  color: #fff;
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.card span,
+.small {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+section {
+  padding: 24px;
+}
+
+h2 {
+  color: #fff;
+  font-weight: 600;
+}
+
+.notice,
+.warning {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left-width: 3px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.035);
+  -webkit-backdrop-filter: blur(var(--gk-blur));
+  backdrop-filter: blur(var(--gk-blur));
+}
+
+.notice {
+  border-left-color: var(--gk-info);
+}
+
+.warning {
+  border-left-color: var(--gk-warning);
+}
+
+#data-status {
+  min-height: 1.5em;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.82rem;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0 3px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+section:nth-of-type(4) table {
+  min-width: 1380px;
+}
+
+th,
+td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 10px 9px;
+}
+
+th {
+  z-index: 1;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  background: rgba(24, 31, 45, 0.92);
+  -webkit-backdrop-filter: blur(var(--gk-blur));
+  backdrop-filter: blur(var(--gk-blur));
+}
+
+thead tr th:first-child {
+  border-radius: 9px 0 0 9px;
+}
+
+thead tr th:last-child {
+  border-radius: 0 9px 9px 0;
+}
+
+tbody tr td {
+  background: rgba(255, 255, 255, 0.025);
+  transition: background-color 0.16s ease;
+}
+
+tbody tr:hover td {
+  background: rgba(13, 110, 253, 0.13);
+}
+
+tbody tr td:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+tbody tr td:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+a {
+  color: #64d9f3;
+  text-decoration-color: rgba(100, 217, 243, 0.4);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: #a1edff;
+}
+
+.yes {
+  color: #5fe0a0;
+}
+
+.no {
+  color: #ffd166;
+}
+
+code {
+  color: #b7c8f5;
+  font-family: "Fira Code", monospace;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  main {
+    padding: 12px;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  section {
+    padding: 16px;
+  }
+
+  .cards {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -8,6 +8,7 @@ on:
       - "update2027/update.html"
       - "update2027/report-data.json"
       - "update2027/report-view.js"
+      - "update2027/report-theme.css"
       - ".github/workflows/publish-report.yml"
   workflow_dispatch:
 
@@ -39,7 +40,7 @@ jobs:
         run: |
           mkdir site
           cp update2027/update.html site/index.html
-          cp update2027/report-data.json update2027/report-view.js site/
+          cp update2027/report-data.json update2027/report-view.js update2027/report-theme.css site/
           touch site/.nojekyll
 
       - name: Upload Pages artifact
