@@ -346,23 +346,48 @@ function releaseSegments(version) {
   ];
 }
 
-function renderSelectedCharts(data, chartVersionSelect) {
-  const version = data.versions.find((item) => item.minecraft === chartVersionSelect.value);
-  if (!version) return;
-  document.querySelector("#compat-chart-title").textContent =
-    `Cobertura por loader · Minecraft ${version.minecraft}`;
-  document.querySelector("#stable-chart-title").textContent =
-    `Estado de archivos · Minecraft ${version.minecraft}`;
-  renderPieChart(
-    document.querySelector("#compat-chart"),
-    compatibilitySegments(version),
-    `Cobertura por loader para Minecraft ${version.minecraft}`,
-  );
-  renderPieChart(
-    document.querySelector("#stable-chart"),
-    releaseSegments(version),
-    `Estado de archivos para Minecraft ${version.minecraft}`,
-  );
+function renderVersionCharts(version) {
+  const card = document.createElement("article");
+  card.className = "version-chart-card";
+  card.append(cell("h3", `Minecraft ${version.minecraft}`, "version-chart-title"));
+
+  const charts = document.createElement("div");
+  charts.className = "version-pies";
+  const definitions = [
+    {
+      label: "Cobertura por loader",
+      segments: compatibilitySegments(version),
+      title: `Cobertura por loader para Minecraft ${version.minecraft}`,
+    },
+    {
+      label: "Estado de los archivos",
+      segments: releaseSegments(version),
+      title: `Estado de archivos para Minecraft ${version.minecraft}`,
+    },
+  ];
+
+  for (const definition of definitions) {
+    const figure = document.createElement("figure");
+    figure.className = "pie-mini";
+    figure.append(cell("figcaption", definition.label));
+    const chart = document.createElement("div");
+    chart.className = "pie-chart";
+    renderPieChart(chart, definition.segments, definition.title);
+    figure.append(chart);
+    charts.append(figure);
+  }
+
+  card.append(charts);
+  return card;
+}
+
+function renderAllCharts(versions) {
+  const dashboard = document.querySelector("#pie-dashboard");
+  const fragment = document.createDocumentFragment();
+  for (const version of versions) {
+    fragment.append(renderVersionCharts(version));
+  }
+  dashboard.replaceChildren(fragment);
 }
 
 function observeNearViewport(element, callback) {
@@ -412,21 +437,8 @@ async function loadReport() {
     for (const table of [coverageTable, modsTable, jarsTable]) setupSortable(table);
     renderCoverage(data.versions);
 
-    const chartVersionSelect = document.querySelector("#chart-version");
-    chartVersionSelect.replaceChildren();
-    for (const version of data.versions) {
-      const option = cell("option", version.minecraft);
-      option.value = version.minecraft;
-      chartVersionSelect.append(option);
-    }
-    chartVersionSelect.value = recommendation.minecraft;
-    let chartsLoaded = false;
-    chartVersionSelect.addEventListener("change", () => {
-      if (chartsLoaded) renderSelectedCharts(data, chartVersionSelect);
-    });
     observeNearViewport(document.querySelector("#charts-section"), () => {
-      chartsLoaded = true;
-      renderSelectedCharts(data, chartVersionSelect);
+      renderAllCharts(data.versions);
     });
     observeNearViewport(document.querySelector("#mods-table"), () => {
       renderModsBatched(data.mods, data.versions, recommendation.minecraft);
